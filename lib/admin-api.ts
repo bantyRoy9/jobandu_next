@@ -1,6 +1,7 @@
 import { authHeaders } from './admin-auth';
 
-export const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'https://139f-103-184-70-128.ngrok-free.app/api/admin';
+export const API_BASE = process.env.NEXT_PUBLIC_API_BASE || 'https://jobandubackend.up.railway.app/api/admin';
+export const PUBLIC_API_BASE = API_BASE.replace('/admin', '');
 
 type FetchOptions = RequestInit & { params?: Record<string, string> };
 

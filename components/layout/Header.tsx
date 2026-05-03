@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { Translation } from '@/types';
 import AdminLoginModal from '@/components/admin/AdminLoginModal';
+import { PUBLIC_API_BASE } from '@/lib/admin-api';
 
 const NAV = [
   { key: 'home' as const, slug: '' },
@@ -89,8 +90,8 @@ export default function Header({ lang, t, transparent = false }: { lang: string;
               onClick={() => setAdminModalOpen(true)}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
               {t.nav.adminLogin}
             </button>
@@ -171,36 +172,35 @@ function ApplyModalInline({ t, jobTitle, onClose }: { t: Translation; jobTitle?:
     e.preventDefault();
     setLoading(true);
     setError('');
-    
+
     const fd = new FormData(e.currentTarget);
-    
+
     // Map our form fields to the API's expected fields
     const nationality = fd.get('nationality') as string;
     const position = fd.get('position') as string || jobTitle || 'General';
-    
+
     // The API requires: location, skills (JSON array), experience_years (int)
     fd.set('location', nationality || 'Not specified');
     fd.set('skills', JSON.stringify([position]));
     fd.set('experience_years', '0');
-    
+
     try {
-      // NOTE: Using the known public API base url
-      const res = await fetch('https://139f-103-184-70-128.ngrok-free.app/api/applicants/', {
+      const res = await fetch(`${PUBLIC_API_BASE}/applicants/`, {
         method: 'POST',
         body: fd
       });
-      
+
       if (!res.ok) {
         let msg = `Error ${res.status}`;
         try { const errData = await res.json(); msg = errData.detail || msg; } catch { /* noop */ }
         throw new Error(msg);
       }
-      
+
       try {
         const data = await res.json();
         if (data && data.message) setApiMessage(data.message);
       } catch { /* noop */ }
-      
+
       setDone(true);
     } catch (err) {
       setError((err as Error).message || 'Failed to submit application.');
@@ -255,17 +255,17 @@ function ApplyModalInline({ t, jobTitle, onClose }: { t: Translation; jobTitle?:
                   {fileName
                     ? <p style={{ fontSize: '.875rem', fontWeight: 600, color: 'var(--color-primary)' }}>{fileName}</p>
                     : <>
-                        <p style={{ fontSize: '.875rem', color: 'var(--color-text-secondary)' }}>
-                          <strong style={{ color: 'var(--color-primary)' }}>{t.applyForm.cvDrag}</strong>
-                        </p>
-                        <p style={{ fontSize: '.75rem', color: 'var(--color-text-muted)', marginTop: '.25rem' }}>{t.applyForm.cvHint}</p>
-                      </>
+                      <p style={{ fontSize: '.875rem', color: 'var(--color-text-secondary)' }}>
+                        <strong style={{ color: 'var(--color-primary)' }}>{t.applyForm.cvDrag}</strong>
+                      </p>
+                      <p style={{ fontSize: '.75rem', color: 'var(--color-text-muted)', marginTop: '.25rem' }}>{t.applyForm.cvHint}</p>
+                    </>
                   }
                 </div>
               </FG>
               {error && (
                 <div className="admin-alert admin-alert-error" style={{ marginBottom: '.5rem', padding: '.75rem' }}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
                   {error}
                 </div>
               )}
@@ -273,7 +273,7 @@ function ApplyModalInline({ t, jobTitle, onClose }: { t: Translation; jobTitle?:
                 {loading ? (
                   <><span className="admin-spinner" /> Submitting...</>
                 ) : (
-                  <><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> {t.applyForm.submit}</>
+                  <><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg> {t.applyForm.submit}</>
                 )}
               </button>
             </form>

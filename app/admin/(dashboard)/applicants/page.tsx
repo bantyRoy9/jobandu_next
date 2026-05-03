@@ -1,16 +1,15 @@
 'use client';
-import { useEffect, useState, useCallback } from 'react';
 import {
-  getApplicants, updateApplicant, deleteApplicant, downloadCvUrl,
-  type Applicant,
+  deleteApplicant,
+  getApplicants, updateApplicant,
+  type Applicant
 } from '@/lib/admin-api';
-import { authHeaders } from '@/lib/admin-auth';
-import { API_BASE } from '@/lib/admin-api';
+import { useCallback, useEffect, useState } from 'react';
 
-const STATUS_OPTIONS = ['pending', 'reviewing', 'approved', 'rejected', 'hired'];
+const STATUS_OPTIONS = ['applied', 'reviewed', 'contacted', 'placed'];
 const STATUS_COLORS: Record<string, string> = {
-  pending: '#f59e0b', reviewing: '#3b82f6', approved: '#10b981',
-  rejected: '#ef4444', hired: '#8b5cf6',
+  applied: '#f59e0b', reviewed: '#3b82f6', contacted: '#10b981',
+  placed: '#8b5cf6',
 };
 
 function StatusBadge({ status }: { status?: string }) {
@@ -89,7 +88,7 @@ export default function ApplicantsPage() {
   };
 
   const getName = (a: Applicant) => a.name ?? a.full_name ?? '—';
-  
+
   // Safely parse skills because it might be JSON stringified inside the array
   const parseSkills = (skills?: string[]) => {
     if (!skills || skills.length === 0) return '—';
@@ -134,7 +133,7 @@ export default function ApplicantsPage() {
       {/* Filters Glass Toolbar */}
       <div className="admin-filters" style={{ background: 'rgba(255,255,255,0.7)', backdropFilter: 'blur(10px)', padding: '1rem', borderRadius: '1.25rem', border: '1px solid rgba(226, 232, 240, 0.8)', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', gap: '1rem' }}>
         <div style={{ position: 'relative', flex: 1, minWidth: 200 }}>
-          <svg style={{ position: 'absolute', left: '.875rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--color-primary)', pointerEvents: 'none' }} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg style={{ position: 'absolute', left: '.875rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--color-primary)', pointerEvents: 'none' }} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
           <input
             type="text"
             className="form-input"
@@ -150,17 +149,17 @@ export default function ApplicantsPage() {
             {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>)}
           </select>
           <button className="btn btn-primary hover-lift" onClick={load} style={{ borderRadius: '0.875rem', padding: '0 1.25rem' }}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></svg>
             Refresh
           </button>
         </div>
       </div>
 
       {loading && <div className="admin-loading-block"><div className="admin-spinner-lg" /><p>Syncing data...</p></div>}
-      {error && <div className="admin-alert admin-alert-error"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>{error}</div>}
+      {error && <div className="admin-alert admin-alert-error"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>{error}</div>}
 
       {!loading && !error && (
-        <div className="admin-table-wrap glowing-border-card" style={{ padding: 0, overflow: 'hidden', border: '1px solid #e2e8f0' }}>
+        <div className="admin-table-wrap glowing-border-card" style={{ padding: 0, /*overflow: 'hidden',*/ border: '1px solid #e2e8f0' }}>
           <table className="admin-table">
             <thead>
               <tr style={{ background: '#f8fafc' }}>
@@ -188,9 +187,9 @@ export default function ApplicantsPage() {
                     <div style={{ fontSize: '.75rem', color: '#64748b', marginTop: '1px' }}>{a.phone ?? ''}</div>
                   </td>
                   <td style={{ fontSize: '.875rem', fontWeight: 600, color: '#475569' }}>
-                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        🌍 {a.location ?? a.nationality ?? '—'}
-                     </span>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      🌍 {a.location ?? a.nationality ?? '—'}
+                    </span>
                   </td>
                   <td>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '6px' }}>
@@ -225,12 +224,12 @@ export default function ApplicantsPage() {
                     <div style={{ display: 'flex', gap: '.5rem', justifyContent: 'flex-end' }}>
                       {(a.cv_url || a.cv || a.cv_filename) && (
                         <button className="admin-action-btn admin-action-btn-blue hover-lift" style={{ borderRadius: '8px', padding: '0.4rem 0.8rem' }} title="View Resume" onClick={() => handleDownloadCv(a.cv_url)}>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
                           Resume
                         </button>
                       )}
                       <button className="admin-action-btn admin-action-btn-red hover-lift" style={{ borderRadius: '8px', padding: '0.4rem 0.8rem' }} title="Remove Record" onClick={() => setDeleteId(a.id)}>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6" /><path d="M14 11v6" /></svg>
                       </button>
                     </div>
                   </td>

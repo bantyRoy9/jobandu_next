@@ -4,14 +4,15 @@ import Link from 'next/link';
 import { getStats, type Stats } from '@/lib/admin-api';
 
 type StatCard = { key: string; label: string; icon: string; color: string };
+// const STATUS_OPTIONS = ['applied', 'reviewed', 'contacted', 'placed'];
 
 const STAT_MAP: Record<string, StatCard> = {
   total_applicants: { key: 'total_applicants', label: 'Total Applicants', icon: '👷', color: '#3b82f6' },
   total_employers: { key: 'total_employers', label: 'Total Employers', icon: '🏢', color: '#8b5cf6' },
-  pending_applications: { key: 'pending_applications', label: 'Pending', icon: '⏳', color: '#f59e0b' },
-  approved_applications: { key: 'approved_applications', label: 'Approved', icon: '✅', color: '#10b981' },
-  rejected_applications: { key: 'rejected_applications', label: 'Rejected', icon: '❌', color: '#ef4444' },
-  new_this_week: { key: 'new_this_week', label: 'This Week', icon: '📅', color: '#06b6d4' },
+  applied_applications: { key: 'applied_applications', label: 'Applied', icon: '⏳', color: '#f59e0b' },
+  reviewed_applications: { key: 'reviewed_applications', label: 'Reviewed', icon: '✅', color: '#10b981' },
+  contacted_applications: { key: 'contacted_applications', label: 'Contacted', icon: '❌', color: '#ef4444' },
+  placed_applications: { key: 'placed_applications', label: 'Placed', icon: '📅', color: '#06b6d4' },
   total_emails_sent: { key: 'total_emails_sent', label: 'Emails Sent', icon: '✉️', color: '#ec4899' },
 };
 
@@ -78,7 +79,7 @@ export default function DashboardPage() {
       )}
       {error && (
         <div className="admin-alert admin-alert-error">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
           {error}
         </div>
       )}
@@ -100,7 +101,7 @@ export default function DashboardPage() {
                 </div>
                 {/* Subtle background spark line */}
                 <svg style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: '30px', opacity: 0.1, pointerEvents: 'none' }} viewBox="0 0 100 30" preserveAspectRatio="none">
-                   <path d="M0,25 Q25,10 50,20 T100,15 L100,30 L0,30 Z" fill={meta?.color ?? '#6366f1'} />
+                  <path d="M0,25 Q25,10 50,20 T100,15 L100,30 L0,30 Z" fill={meta?.color ?? '#6366f1'} />
                 </svg>
               </div>
             );
@@ -115,29 +116,29 @@ export default function DashboardPage() {
           <Link href="/admin/applicants" className="admin-quick-card glowing-border-card">
             <CardMesh />
             <div className="admin-quick-card-icon" style={{ background: '#3b82f618', color: '#3b82f6' }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>
             </div>
             <div className="admin-quick-card-label">Talent Pipeline</div>
             <div className="admin-quick-card-desc">Review and manage the latest specialist applications effectively.</div>
-            <div style={{ marginTop:'auto', fontSize:'.75rem', fontWeight:800, color:'#3b82f6', textTransform:'uppercase', letterSpacing:'.05em' }}>Access Records →</div>
+            <div style={{ marginTop: 'auto', fontSize: '.75rem', fontWeight: 800, color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '.05em' }}>Access Records →</div>
           </Link>
           <Link href="/admin/employers" className="admin-quick-card glowing-border-card">
             <CardMesh />
             <div className="admin-quick-card-icon" style={{ background: '#8b5cf618', color: '#8b5cf6' }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
             </div>
             <div className="admin-quick-card-label">Corporate Partners</div>
             <div className="admin-quick-card-desc">Analyze workforce requests from industrial and logistics leaders.</div>
-            <div style={{ marginTop:'auto', fontSize:'.75rem', fontWeight:800, color:'#8b5cf6', textTransform:'uppercase', letterSpacing:'.05em' }}>Manage Leads →</div>
+            <div style={{ marginTop: 'auto', fontSize: '.75rem', fontWeight: 800, color: '#8b5cf6', textTransform: 'uppercase', letterSpacing: '.05em' }}>Manage Leads →</div>
           </Link>
           <Link href="/admin/send-email" className="admin-quick-card glowing-border-card">
             <CardMesh />
             <div className="admin-quick-card-icon" style={{ background: '#10b98118', color: '#10b981' }}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
             </div>
             <div className="admin-quick-card-label">Direct Connection</div>
             <div className="admin-quick-card-desc">Communicate directly with candidates and partners via internal mail.</div>
-            <div style={{ marginTop:'auto', fontSize:'.75rem', fontWeight:800, color:'#10b981', textTransform:'uppercase', letterSpacing:'.05em' }}>Open Composer →</div>
+            <div style={{ marginTop: 'auto', fontSize: '.75rem', fontWeight: 800, color: '#10b981', textTransform: 'uppercase', letterSpacing: '.05em' }}>Open Composer →</div>
           </Link>
         </div>
       </div>
