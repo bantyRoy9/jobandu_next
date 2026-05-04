@@ -233,7 +233,7 @@ textarea {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 1000;
+  z-index: 10000;
   height: var(--header-height);
   display: flex;
   align-items: center;
@@ -424,7 +424,7 @@ textarea {
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-left: 1px solid rgba(255, 255, 255, .08);
-  z-index: 999;
+  z-index: 10001;
   padding: calc(var(--header-height) + 2rem) 1.5rem 2rem;
   transform: translateX(100%);
   transition: transform .4s var(--ease-out);
@@ -464,7 +464,7 @@ textarea {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, .5);
-  z-index: 998;
+  z-index: 10000;
   opacity: 0;
   pointer-events: none;
   transition: opacity .4s
@@ -819,7 +819,7 @@ textarea {
   background: rgba(0, 0, 0, .75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  z-index: 9999;
+  z-index: 1000005;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -830,7 +830,8 @@ textarea {
 }
 
 .modal-overlay.open {
-  opacity: 1;
+  opacity: 1 !important;
+  visibility: visible !important;
   pointer-events: all;
   height: 100vh;
 }
@@ -844,7 +845,7 @@ textarea {
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
-  z-index: 10000;
+  z-index: 1000006;
   transform: scale(.95) translateY(20px);
   transition: transform .4s var(--ease-out), opacity .4s var(--ease-out);
   box-shadow: 0 25px 80px -12px rgba(0, 0, 0, .5);
@@ -853,7 +854,8 @@ textarea {
 
 .modal-overlay.open .modal {
   transform: scale(1) translateY(0);
-  opacity: 1;
+  opacity: 1 !important;
+  visibility: visible !important;
   animation: modalIn .5s var(--ease-out) forwards;
 }
 
@@ -1649,7 +1651,7 @@ textarea {
   overflow-y: auto;
   transition: width .3s var(--ease-out);
   flex-shrink: 0;
-  z-index: 100;
+  z-index: 10001;
 }
 
 .admin-sidebar.collapsed {
@@ -2245,24 +2247,27 @@ textarea {
 .admin-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, .6);
-  backdrop-filter: blur(4px);
-  z-index: 2000;
+  background: rgba(0, 0, 0, .65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1000005;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-  animation: fadeInUp .2s ease;
+  padding: 1.5rem;
+  animation: fadeIn .3s ease;
 }
 
 .admin-modal {
   background: #fff;
-  border-radius: 1.25rem;
-  padding: 2rem;
+  border-radius: 1.75rem;
+  padding: 2.5rem;
   width: 100%;
-  max-width: 400px;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, .25);
-  animation: modalIn .25s var(--ease-out);
+  max-width: 440px;
+  box-shadow: 0 30px 100px -20px rgba(0, 0, 0, .4);
+  animation: modalIn .4s var(--ease-out);
+  position: relative;
+  z-index: 1000006;
 }
 
 .admin-modal-title {
@@ -2437,7 +2442,7 @@ body::before {
   background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
   opacity: 0.035;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 5;
 }
 
 /* Scroll Progress */
@@ -2481,7 +2486,7 @@ body::before {
   box-shadow: 0 0 10px var(--color-primary);
   border-radius: 50%;
   pointer-events: none;
-  z-index: 10002;
+  z-index: 1000010;
   transform: translate(-50%, -50%);
   margin: -3px 0 0 -3px;
 }
@@ -2495,7 +2500,7 @@ body::before {
   border: 1px solid rgba(34, 197, 94, 0.5);
   border-radius: 50%;
   pointer-events: none;
-  z-index: 10001;
+  z-index: 1000009;
   transform: translate(-50%, -50%);
   margin: -16px 0 0 -16px;
   transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, border-color 0.3s ease;
@@ -2535,14 +2540,13 @@ body::before {
 .page-transition-wrapper {
   animation: pageIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   opacity: 0;
-  transform: translateY(15px);
+  position: relative;
+  z-index: 10;
 }
 
 @keyframes pageIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: none; }
 }
 
 .global-preloader {

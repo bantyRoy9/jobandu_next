@@ -109,7 +109,7 @@ export default function HeroSection({ lang, t }: { lang: string; t: Translation 
         `}</style>
       </section>
 
-      <ApplyModal style={{ height: '100vh' }} isOpen={applyOpen} onClose={() => setApplyOpen(false)} t={t} />
+      <ApplyModal isOpen={applyOpen} onClose={() => setApplyOpen(false)} t={t} />
     </>
   );
 }

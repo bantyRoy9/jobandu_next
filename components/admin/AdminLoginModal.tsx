@@ -62,10 +62,9 @@ export default function AdminLoginModal({ onClose }: Props) {
   return (
     <div
       className="modal-overlay open"
-      style={{ zIndex: 3000 }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="modal" style={{ maxWidth: 440, borderRadius: '1.5rem', padding: '2.5rem' }}>
+      <div className="modal">
         <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
 
         {/* Logo + heading */}
